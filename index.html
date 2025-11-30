@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Games Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        <section id="view-login" class="active">
+            <div class="card glass center-box">
+                <h1 class="neon-text">OFFICE <br> GAMES ARENA</h1>
+                <input type="text" id="inp-username" placeholder="Enter Nickname" maxlength="12">
+                <div class="avatar-preview">
+                    <img id="login-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=1" alt="Avatar">
+                    <button class="btn-small" onclick="randomizeAvatar()">🎲</button>
+                </div>
+                <button class="btn-main" onclick="app.auth()">ENTER ARENA</button>
+            </div>
+        </section>
+
+        <section id="view-lobby" class="hidden">
+            <div class="lobby-container">
+                <header class="glass">
+                    <div class="user-badge">
+                        <img id="lobby-avatar" class="mini-avatar">
+                        <span id="lobby-name"></span>
+                    </div>
+                    <h2 class="neon-text">LOBBY</h2>
+                </header>
+                
+                <div class="lobby-content">
+                    <div class="card glass">
+                        <h3>Play</h3>
+                        <button class="btn-main" onclick="app.createRoom()">Create Room</button>
+                        <div class="join-row">
+                            <input type="text" id="inp-room-code" placeholder="Code" maxlength="5">
+                            <button class="btn-sec" onclick="app.joinRoom()">Join</button>
+                        </div>
+                    </div>
+
+                    <div class="card glass">
+                        <h3>Leaderboard</h3>
+                        <ul id="leaderboard-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-room" class="hidden">
+            <div class="room-layout">
+                <aside class="glass">
+                    <div class="room-header">
+                        <button onclick="app.leaveRoom()" class="btn-small">⬅ Exit</button>
+                        <span id="room-display-code" class="neon-text">CODE: ----</span>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h4>Players</h4>
+                        <ul id="room-players"></ul>
+                    </div>
+
+                    <div class="panel-section chat-section">
+                        <h4>Chat</h4>
+                        <div id="chat-box"></div>
+                        <div class="chat-input">
+                            <input type="text" id="inp-chat" placeholder="Type...">
+                            <button onclick="app.sendChat()">➤</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="glass">
+                    <div id="game-selector" class="hidden">
+                        <h3>Select Game</h3>
+                        <div class="game-grid">
+                            <button onclick="game.start('tictactoe')">Tic Tac Toe</button>
+                            <button onclick="game.start('snake')">Snake Battle</button>
+                            <button onclick="game.start('rps')">R.P.S.</button>
+                            <button onclick="game.start('speed')">Speed Click</button>
+                            <button onclick="game.start('word')">Word Guess</button>
+                            <button onclick="game.start('memory')">Memory Match</button>
+                            <button onclick="game.start('draw')">Draw & Guess</button>
+                            <button onclick="game.start('math')">Math Duel</button>
+                            <button onclick="game.start('uno')">Mini Uno</button>
+                            <button onclick="game.start('tap')">Tap Target</button>
+                        </div>
+                    </div>
+
+                    <div id="game-stage" class="hidden">
+                        <div class="game-header">
+                            <h3 id="game-title">Game</h3>
+                            <div id="host-controls" class="hidden">
+                                <button onclick="game.reset()" class="btn-small btn-danger">Reset Game</button>
+                            </div>
+                        </div>
+                        <div id="game-canvas">
+                            </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
