@@ -1,0 +1,110 @@
+:root {
+    --bg: #050510;
+    --glass: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.1);
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --text: #ffffff;
+    --danger: #ff2a6d;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.center-box { text-align: center; max-width: 400px; width: 90%; margin: auto; }
+.neon-text { text-shadow: 0 0 10px var(--neon-purple); color: var(--neon-blue); }
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Sections */
+section { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: 0.3s; }
+section.active { opacity: 1; pointer-events: all; }
+
+/* Login */
+#view-login { justify-content: center; align-items: center; }
+.avatar-preview img { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--neon-blue); margin: 10px; }
+
+/* Inputs & Buttons */
+input { background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 5px; width: 100%; margin-bottom: 10px; }
+button { cursor: pointer; padding: 10px 15px; border-radius: 5px; border: none; font-weight: bold; transition: 0.2s; }
+.btn-main { background: var(--neon-purple); color: #fff; width: 100%; box-shadow: 0 0 10px var(--neon-purple); }
+.btn-main:hover { transform: scale(1.02); }
+.btn-sec { background: var(--neon-blue); color: #000; }
+.btn-small { padding: 5px 10px; font-size: 0.8rem; }
+.btn-danger { background: var(--danger); color: #fff; }
+
+/* Lobby */
+#view-lobby { padding: 20px; align-items: center; }
+.lobby-container { max-width: 800px; width: 100%; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.mini-avatar { width: 30px; height: 30px; border-radius: 50%; vertical-align: middle; }
+.lobby-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.join-row { display: flex; gap: 10px; }
+@media(max-width: 600px) { .lobby-content { grid-template-columns: 1fr; } }
+
+/* Room Layout */
+.room-layout { display: flex; height: 100%; padding: 10px; gap: 10px; }
+aside { width: 300px; display: flex; flex-direction: column; gap: 10px; }
+main { flex: 1; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+@media(max-width: 768px) { .room-layout { flex-direction: column; } aside { height: 30%; width: 100%; } }
+
+/* Chat & List */
+#room-players, #leaderboard-list { list-style: none; padding: 0; margin: 0; overflow-y: auto; max-height: 150px; }
+#room-players li, #leaderboard-list li { padding: 5px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.host-badge { color: var(--neon-blue); font-size: 0.8em; margin-left: auto; }
+.chat-section { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#chat-box { flex: 1; overflow-y: auto; font-size: 0.9rem; margin-bottom: 5px; word-wrap: break-word; }
+.chat-msg { margin: 2px 0; }
+.chat-name { color: var(--neon-blue); font-weight: bold; }
+.chat-input { display: flex; gap: 5px; }
+.chat-input input { margin: 0; }
+
+/* Game Grid */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; padding: 20px; }
+.game-grid button { background: rgba(255,255,255,0.1); height: 80px; }
+.game-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px; }
+#game-canvas { flex: 1; display: flex; justify-content: center; align-items: center; overflow: hidden; position: relative; }
+
+/* --- GAME SPECIFIC STYLES --- */
+
+/* TicTacToe */
+.ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 300px; height: 300px; }
+.ttt-cell { background: rgba(255,255,255,0.1); font-size: 2.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+
+/* Snake */
+#snake-canvas { background: #000; border: 2px solid var(--neon-blue); }
+
+/* RPS */
+.rps-btns button { font-size: 2rem; margin: 10px; padding: 20px; width: 80px; }
+.rps-result { font-size: 1.5rem; margin-top: 20px; text-align: center; }
+
+/* Speed Click */
+.speed-btn { width: 200px; height: 200px; border-radius: 50%; border: none; font-size: 1.5rem; background: var(--danger); }
+
+/* Memory */
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.mem-card { width: 60px; height: 80px; background: var(--neon-purple); cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: transparent; }
+.mem-card.flipped { background: #fff; color: #000; }
+.mem-card.solved { visibility: hidden; }
+
+/* Word & Draw */
+.word-blanks { font-size: 2rem; letter-spacing: 5px; margin-bottom: 20px; }
+#draw-canvas { background: #fff; cursor: crosshair; }
+
+/* Math & Tap */
+.math-q { font-size: 3rem; margin-bottom: 20px; }
+.tap-target { position: absolute; width: 50px; height: 50px; background: var(--danger); border-radius: 50%; cursor: pointer; }
+
+/* Uno */
+.uno-hand { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.uno-card { width: 50px; height: 75px; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: bold; cursor: pointer; border: 1px solid #fff; color: #fff; text-shadow: 1px 1px 0 #000; }
